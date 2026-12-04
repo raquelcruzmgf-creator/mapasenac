@@ -1,0 +1,635 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #03396c 0%, #012244 55%, #00142b 100%);
+  color: #f8fafc;
+  padding-bottom: 40px;
+  min-height: 100vh;
+}
+
+/* Cabeçalho Azul Profundo com detalhe Laranja */
+.topo {
+  background: linear-gradient(135deg, rgba(2, 48, 94, 0.9) 0%, rgba(1, 29, 61, 0.95) 100%);
+  padding: 24px 16px 18px;
+  text-align: center;
+  border-bottom: 2px solid rgba(247, 148, 29, 0.45);
+}
+
+.topo h1 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.topo p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Barra de Busca Neon Laranja + Azul */
+.busca-box {
+  padding: 4px 0;
+}
+
+.campo-futurista-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px;
+  background: linear-gradient(90deg, #38bdf8 0%, #0284c7 45%, #f7941d 100%);
+  box-shadow:
+    0 0 18px rgba(247, 148, 29, 0.45),
+    0 0 24px rgba(56, 189, 248, 0.35);
+}
+
+.campo-futurista-wrap input {
+  width: 100%;
+  padding: 14px 58px 14px 22px;
+  font-size: 1rem;
+  color: #ffffff;
+  background: linear-gradient(180deg, #073260 0%, #031d3b 100%);
+  border: none;
+  border-radius: 999px;
+  outline: none;
+}
+
+.campo-futurista-wrap input::placeholder {
+  color: #bae6fd;
+  opacity: 0.85;
+}
+
+.campo-futurista-wrap input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.icone-lupa-circulo {
+  position: absolute;
+  right: 7px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fdb94e 0%, #f7941d 65%, #d97706 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(247, 148, 29, 0.85);
+}
+
+.icone-lupa-circulo svg {
+  width: 19px;
+  height: 19px;
+}
+
+.aviso-busca:empty {
+  display: none;
+}
+
+/* Mensagem quando a palavra não é encontrada */
+.mensagem-nao-encontrado {
+  margin-top: 14px;
+  background: rgba(34, 18, 5, 0.9);
+  border: 1.5px solid #f7941d;
+  border-radius: 16px;
+  padding: 14px 16px;
+  color: #fed7aa;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+.mensagem-nao-encontrado p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+
+.btn-limpar-busca {
+  background: linear-gradient(135deg, #f7941d 0%, #ea580c 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 22px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(247, 148, 29, 0.45);
+}
+
+.btn-limpar-busca:hover {
+  filter: brightness(1.08);
+}
+
+/* Painéis Glassmorphism */
+.mapa-box,
+.resultados-box {
+  background: linear-gradient(160deg, rgba(8, 48, 92, 0.72) 0%, rgba(2, 24, 52, 0.85) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.mapa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.mapa-box h2,
+.resultados-box h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.resultados-box h2 {
+  margin-bottom: 12px;
+}
+
+.tag-status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #f7941d;
+  color: #ffffff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(247, 148, 29, 0.5);
+}
+
+.instrucao {
+  font-size: 0.88rem;
+  color: #e0f2fe;
+  background: rgba(3, 35, 70, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 10px 14px;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+/* Planta com Corredores Cinzentos Unidos e Contínuos */
+.planta-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+}
+
+.planta-senac {
+  min-width: 760px;
+  background: #042850;
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.corredor-cinza {
+  background-color: #cbd5e1;
+}
+
+.sala {
+  background: #ffffff;
+  border: 1.5px solid #0f294a;
+  border-radius: 0;
+  padding: 6px 4px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  user-select: none;
+}
+
+.sala:hover {
+  background: #fff7ed;
+  border-color: #f7941d;
+}
+
+/* Destaque Verde sobre a sala encontrada */
+.sala.ativo {
+  background: #16a34a !important;
+  border-color: #bbf7d0 !important;
+  color: #ffffff !important;
+  transform: scale(1.04);
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.45), 0 0 18px rgba(34, 197, 94, 0.75);
+  position: relative;
+  z-index: 5;
+}
+
+/* Topo com 5 Labs colados entre si */
+.topo-labs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+}
+
+.topo-labs .sala {
+  min-height: 60px;
+}
+
+/* Corredor superior unido de ponta a ponta + 3 mesas com cadeiras */
+.corredor-topo-completo {
+  min-height: 76px;
+  width: 100%;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  justify-items: center;
+  padding: 6px 12%;
+}
+
+.conjunto-mesa {
+  position: relative;
+  width: 58px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mesa-centro {
+  width: 24px;
+  height: 22px;
+  background: #ffffff;
+  border: 1.5px solid #0f294a;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.cadeira {
+  position: absolute;
+  background: #ffffff;
+  border: 1.5px solid #0f294a;
+  border-radius: 2px;
+}
+
+.cadeira-top {
+  top: 2px;
+  width: 14px;
+  height: 7px;
+}
+
+.cadeira-bottom {
+  bottom: 2px;
+  width: 14px;
+  height: 7px;
+}
+
+.cadeira-left {
+  left: 4px;
+  width: 7px;
+  height: 14px;
+}
+
+.cadeira-right {
+  right: 4px;
+  width: 7px;
+  height: 14px;
+}
+
+/* Corpo */
+.corpo-planta {
+  display: flex;
+  align-items: stretch;
+}
+
+.ala-esquerda {
+  width: 21%;
+  display: flex;
+  flex-direction: column;
+}
+
+.bloco-colado {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sala.cantina {
+  min-height: 74px;
+}
+
+.bloco-colado .sala:not(.cantina) {
+  min-height: 44px;
+}
+
+.corredor-bebedouro-esq {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  margin: 0;
+  gap: 0;
+}
+
+.corredor-entre-esq {
+  flex: 1;
+  min-height: 72px;
+}
+
+.corredor-entre-fino {
+  height: 18px;
+  width: 100%;
+  margin: 0;
+}
+
+.bloco-duplo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.bloco-duplo .sala {
+  min-height: 48px;
+}
+
+.sala.sala-media {
+  min-height: 64px;
+}
+
+.acesso-lateral-wrap {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 6px;
+}
+
+.sala.acesso-vazio {
+  width: 55%;
+  min-height: 64px;
+  cursor: default;
+}
+
+.sala.acesso-vazio:hover {
+  background: #ffffff;
+  border-color: #0f294a;
+}
+
+/* Corredor Vertical Principal unido ao topo e à base */
+.corredor-vertical-principal {
+  width: 36px;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+/* Ala Central */
+.ala-central {
+  width: 43%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sala.sala-alta {
+  min-height: 76px;
+}
+
+.meio-bebedouro-salas {
+  display: flex;
+  align-items: stretch;
+  margin-top: 0;
+  gap: 0;
+}
+
+.sala.bebedouro-vert {
+  width: 30px;
+  min-height: 74px;
+  writing-mode: vertical-rl;
+  text-decoration: underline;
+  font-size: 0.7rem;
+  flex-shrink: 0;
+}
+
+.meio-direita {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.corredor-interno-central {
+  height: 30px;
+  width: 100%;
+  margin: 0;
+}
+
+.bloco-triplo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.bloco-triplo .sala {
+  min-height: 46px;
+  font-size: 0.7rem;
+}
+
+.beleza-deslocada {
+  display: flex;
+  align-items: stretch;
+  margin: 0;
+  gap: 0;
+}
+
+.corredor-meio-central {
+  width: 66.66%;
+  min-height: 36px;
+}
+
+.beleza-deslocada .sala {
+  width: 33.34%;
+  min-height: 42px;
+  font-size: 0.7rem;
+}
+
+.bloco-admin-wrap {
+  width: 72%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0;
+}
+
+/* Coluna Direita: Corredor Cinza Unido + Biblioteca / Auditório */
+.coluna-direita-completa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 0;
+}
+
+.corredor-superior-direita {
+  flex: 1;
+  min-height: 220px;
+  width: 100%;
+  margin: 0;
+}
+
+.base-direita {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.corredor-vertical-direito {
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.sala.biblioteca {
+  flex: 1;
+  min-height: 182px;
+  font-size: 0.95rem;
+}
+
+/* Corredor Base unido ao corredor vertical principal */
+.corredor-base {
+  height: 30px;
+  width: 50%;
+  margin-left: 21%;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0f294a;
+  border-bottom: 3px solid #f7941d;
+}
+
+/* Cartões de Resultados com reflexo diagonal e detalhes em Laranja */
+.lista-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.card-produto {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(10, 56, 108, 0.75) 0%, rgba(3, 27, 58, 0.9) 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.32);
+  border-left: 4px solid #f7941d;
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.card-produto::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: -15%;
+  width: 55%;
+  height: 160%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.01) 100%);
+  transform: rotate(22deg);
+  pointer-events: none;
+}
+
+.card-produto:hover {
+  border-color: #f7941d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 14px rgba(247, 148, 29, 0.25);
+}
+
+.card-info h3 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.card-info p {
+  font-size: 0.84rem;
+  color: #dbeafe;
+  line-height: 1.4;
+}
+
+.badge-corredor {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: #f7941d;
+  color: #ffffff;
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+
+.vazio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #cbd5e1;
+  padding: 16px 0;
+  font-size: 0.9rem;
+}
+
+/* Responsivo para Mobile */
+@media (max-width: 600px) {
+  .topo {
+    padding: 18px 12px 14px;
+  }
+
+  .topo h1 {
+    font-size: 1.25rem;
+  }
+
+  .container {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .campo-futurista-wrap input {
+    padding: 13px 52px 13px 18px;
+    font-size: 0.94rem;
+  }
+
+  .icone-lupa-circulo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .mapa-box,
+  .resultados-box {
+    padding: 14px 12px;
+  }
+
+  .lista-produtos {
+    grid-template-columns: 1fr;
+  }
+
+  .topo .boas-vindas {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #f7941d;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+  }
+}
