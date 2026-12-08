@@ -1,202 +1,289 @@
+// Pontos de origem possíveis via QR Code (?origem=entrada ou ?origem=cantina)
+const ORIGENS = {
+  entrada: "Entrada Principal",
+  cantina: "Corredor da Cantina"
+};
+
+// Lista segura de ambientes públicos (sem setores administrativos restritos)
 const AMBIENTES = [
   {
-    id: "sala-lab-112",
+    id: "lab-112",
     nome: "Lab 112",
-    categoria: "Laboratório",
-    regiao: "Bloco Superior — Esquerda",
-    dica: "No fundo do corredor principal, primeira sala à esquerda.",
-    palavrasChave: ["112", "lab 112", "laboratorio 112", "laboratório 112", "informatica", "informática", "computador", "pc"]
+    categoria: "Laboratório de Informática",
+    andar: "Térreo",
+    direcionamento: "Siga em frente pelo corredor principal até o fundo e vire à esquerda.",
+    referencia: "No fundo do corredor principal, à esquerda.",
+    palavrasChave: ["112", "laboratorio", "informatica", "computador"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga reto pelo corredor principal",
+        "Passe pela área da Cantina",
+        "Chegada: Lab 112 (última sala à esquerda)"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga em direção ao fundo do corredor",
+        "Chegada: Lab 112 (à esquerda)"
+      ]
+    }
   },
   {
-    id: "sala-lab-111",
+    id: "lab-111",
     nome: "Lab 111",
-    categoria: "Laboratório",
-    regiao: "Bloco Superior",
-    dica: "No fundo do corredor principal, entre o Lab 112 e o Lab 110.",
-    palavrasChave: ["111", "lab 111", "laboratorio 111", "laboratório 111", "informatica", "informática", "computador"]
+    categoria: "Laboratório de Informática",
+    andar: "Térreo",
+    direcionamento: "Siga pelo corredor principal até o fundo; fica ao lado do Lab 112.",
+    referencia: "No fundo do corredor principal, ao lado do Lab 112.",
+    palavrasChave: ["111", "laboratorio", "informatica"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga reto pelo corredor principal",
+        "Vire à esquerda no corredor dos laboratórios",
+        "Chegada: Lab 111"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga até o corredor do fundo",
+        "Chegada: Lab 111"
+      ]
+    }
   },
   {
-    id: "sala-lab-110",
+    id: "lab-110",
     nome: "Lab 110",
-    categoria: "Laboratório",
-    regiao: "Bloco Superior",
-    dica: "No fundo do corredor principal, entre o Lab 111 e o Lab 109.",
-    palavrasChave: ["110", "lab 110", "laboratorio 110", "laboratório 110", "informatica", "informática", "computador"]
+    categoria: "Laboratório de Informática",
+    andar: "Térreo",
+    direcionamento: "Siga pelo corredor principal até o fundo; fica na parte central.",
+    referencia: "Corredor do fundo, parte central.",
+    palavrasChave: ["110", "laboratorio", "informatica"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga pelo corredor principal até o fundo",
+        "Chegada: Lab 110 (no centro)"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga até o corredor do fundo e vire à direita",
+        "Chegada: Lab 110"
+      ]
+    }
   },
   {
-    id: "sala-lab-109",
+    id: "lab-109",
     nome: "Lab 109",
-    categoria: "Laboratório",
-    regiao: "Bloco Superior",
-    dica: "No fundo do corredor principal, entre o Lab 110 e o Lab 108.",
-    palavrasChave: ["109", "lab 109", "laboratorio 109", "laboratório 109", "informatica", "informática", "computador"]
+    categoria: "Laboratório de Informática",
+    andar: "Térreo",
+    direcionamento: "Siga pelo corredor principal até o fundo e vire à direita.",
+    referencia: "Corredor do fundo, entre o Lab 110 e o Lab 108.",
+    palavrasChave: ["109", "laboratorio", "informatica"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga pelo corredor principal até o fundo",
+        "Vire à direita no corredor dos laboratórios",
+        "Chegada: Lab 109"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga até o fundo e vire à direita",
+        "Chegada: Lab 109"
+      ]
+    }
   },
   {
-    id: "sala-lab-108",
+    id: "lab-108",
     nome: "Lab 108",
-    categoria: "Laboratório",
-    regiao: "Bloco Superior — Direita",
-    dica: "No fundo do corredor principal, última sala à direita.",
-    palavrasChave: ["108", "lab 108", "laboratorio 108", "laboratório 108", "informatica", "informática", "computador"]
-  },
-  {
-    id: "sala-cantina",
-    nome: "Cantina",
-    categoria: "Alimentação",
-    regiao: "Ala Esquerda",
-    dica: "No corredor principal à esquerda, logo acima dos banheiros.",
-    palavrasChave: ["cantina", "lanche", "lanchonete", "comida", "comer", "cafe", "café", "suco", "salgado", "almoco", "almoço", "fome"]
-  },
-  {
-    id: "sala-banheiro-m",
-    nome: "Banheiro Masculino",
-    categoria: "Sanitário",
-    regiao: "Ala Esquerda",
-    dica: "Na ala esquerda, entre a Cantina e o Banheiro Feminino.",
-    palavrasChave: ["banheiro", "banheiro masculino", "wc", "sanitario", "sanitário", "toalete", "homem", "masculino", "mictorio"]
-  },
-  {
-    id: "sala-banheiro-f",
-    nome: "Banheiro Feminino",
-    categoria: "Sanitário",
-    regiao: "Ala Esquerda",
-    dica: "Na ala esquerda, logo abaixo do Banheiro Masculino.",
-    palavrasChave: ["banheiro", "banheiro feminino", "wc", "sanitario", "sanitário", "toalete", "mulher", "feminino"]
-  },
-  {
-    id: "sala-bebedouro-esq",
-    nome: "Bebedouro (Ala Esquerda)",
-    categoria: "Utilidade",
-    regiao: "Ala Esquerda",
-    dica: "No corredor da ala esquerda, entre o Banheiro Feminino e a Escola Interativa / Lab 113.",
-    palavrasChave: ["bebedouro", "agua", "água", "beber agua", "sede", "garrafa", "hidratar", "esquerda", "banheiro"]
-  },
-  {
-    id: "sala-lab-114",
-    nome: "Lab 114",
-    categoria: "Laboratório",
-    regiao: "Ala Esquerda",
-    dica: "Na ala esquerda, ao lado da Escola Interativa / Lab 113.",
-    palavrasChave: ["114", "lab 114", "laboratorio 114", "laboratório 114", "informatica", "informática", "aula"]
-  },
-  {
-    id: "sala-escola-interativa",
-    nome: "Escola Interativa / Lab 113",
-    categoria: "Laboratório / Sala Especial",
-    regiao: "Ala Esquerda",
-    dica: "Na ala esquerda, ao lado do Lab 114 e de frente para o corredor.",
-    palavrasChave: ["113", "lab 113", "laboratorio 113", "laboratório 113", "escola interativa", "interativa", "escola", "projeto", "tecnologia", "inovacao", "inovação"]
-  },
-  {
-    id: "sala-115",
-    nome: "Sala 115",
-    categoria: "Sala de Aula",
-    regiao: "Ala Esquerda",
-    dica: "Na ala esquerda, abaixo do Lab 114 e da Escola Interativa / Lab 113.",
-    palavrasChave: ["115", "sala 115", "aula", "turma", "esquerda"]
-  },
-  {
-    id: "sala-106",
-    nome: "Sala 106",
-    categoria: "Sala de Aula",
-    regiao: "Ala Central",
-    dica: "No bloco central, ao lado da Sala da Costura / Sala 107 e acima do Bebedouro.",
-    palavrasChave: ["106", "sala 106", "aula", "turma", "curso"]
-  },
-  {
-    id: "sala-costura",
-    nome: "Sala da Costura / Sala 107",
-    categoria: "Laboratório / Oficina",
-    regiao: "Ala Central",
-    dica: "No bloco central, ao lado da Sala 106.",
-    palavrasChave: ["107", "sala 107", "costura", "sala da costura", "corte e costura", "moda", "maquina", "máquina", "atelier", "atelie", "ateliê", "roupa"]
-  },
-  {
-    id: "sala-bebedouro",
-    nome: "Bebedouro (Ala Central)",
-    categoria: "Utilidade",
-    regiao: "Corredor Central",
-    dica: "No corredor central, logo abaixo da Sala 106 e ao lado da Sala dos Professores.",
-    palavrasChave: ["bebedouro", "agua", "água", "beber agua", "sede", "garrafa", "hidratar", "centro"]
-  },
-  {
-    id: "sala-professores",
-    nome: "Sala dos Professores",
-    categoria: "Docentes",
-    regiao: "Ala Central",
-    dica: "No corredor central, ao lado do Bebedouro e da Sala de Massagem.",
-    palavrasChave: ["professores", "professor", "professora", "docente", "docentes", "instrutor", "instrutores", "sala dos professores"]
-  },
-  {
-    id: "sala-massagem",
-    nome: "Sala de Massagem",
-    categoria: "Saúde e Bem-Estar",
-    regiao: "Ala Central",
-    dica: "Entre a Sala dos Professores e o Salão de Beleza.",
-    palavrasChave: ["massagem", "massoterapia", "estetica", "estética", "bem estar", "bem-estar", "saude", "saúde", "relaxamento"]
-  },
-  {
-    id: "sala-salao-beleza",
-    nome: "Salão de Beleza",
-    categoria: "Beleza e Estética",
-    regiao: "Ala Central",
-    dica: "Ao lado da Sala de Massagem.",
-    palavrasChave: ["salao", "salão", "beleza", "salao de beleza", "salão de beleza", "cabelo", "cabeleireiro", "manicure", "maquiagem", "barbearia"]
-  },
-  {
-    id: "sala-salao-beleza-2",
-    nome: "Salão de Beleza (Anexo)",
-    categoria: "Beleza e Estética",
-    regiao: "Ala Central",
-    dica: "Logo abaixo do Salão de Beleza principal, próximo à Biblioteca.",
-    palavrasChave: ["salao", "salão", "beleza", "anexo", "cabelo", "estetica", "estética", "manicure"]
+    categoria: "Laboratório de Informática",
+    andar: "Térreo",
+    direcionamento: "Siga pelo corredor principal até o fundo e vá até a extremidade direita.",
+    referencia: "No fundo do corredor, à direita.",
+    palavrasChave: ["108", "laboratorio", "informatica"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga pelo corredor principal até o fundo",
+        "Siga até o final do corredor à direita",
+        "Chegada: Lab 108"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga até o corredor do fundo à direita",
+        "Chegada: Lab 108"
+      ]
+    }
   },
   {
     id: "sala-101",
     nome: "Sala 101",
     categoria: "Sala de Aula",
-    regiao: "Ala Central",
-    dica: "No bloco central, logo acima da Secretaria e da Gerência.",
-    palavrasChave: ["101", "sala 101", "aula", "turma", "centro"]
+    andar: "Térreo",
+    direcionamento: "Logo após a Recepção e Secretaria, no corredor principal.",
+    referencia: "Próxima à Secretaria, no início do corredor principal.",
+    palavrasChave: ["101", "sala de aula"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Passe pela Recepção e Secretaria",
+        "Chegada: Sala 101"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga em direção à Recepção",
+        "Chegada: Sala 101"
+      ]
+    }
   },
   {
-    id: "sala-secretaria",
-    nome: "Secretaria",
-    categoria: "Atendimento",
-    regiao: "Bloco Administrativo",
-    dica: "Abaixo da Sala 101, ao lado da Gerência e acima da Recepção.",
-    palavrasChave: ["secretaria", "matricula", "matrícula", "documentos", "declaracao", "declaração", "certificado", "atendimento", "aluno"]
+    id: "sala-106",
+    nome: "Sala 106",
+    categoria: "Sala de Aula",
+    andar: "Térreo",
+    direcionamento: "Siga pelo corredor principal, passe pela Sala 101 e entre no corredor central.",
+    referencia: "Corredor central, em frente à área de convivência.",
+    palavrasChave: ["106", "sala de aula"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga pelo corredor principal",
+        "Passe pela Sala 101",
+        "Chegada: Sala 106"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Atravesse para o corredor central",
+        "Chegada: Sala 106"
+      ]
+    }
   },
   {
-    id: "sala-gerencia",
-    nome: "Gerência",
-    categoria: "Administrativo",
-    regiao: "Bloco Administrativo",
-    dica: "Abaixo da Sala 101, ao lado da Secretaria e acima da Supervisão.",
-    palavrasChave: ["gerencia", "gerência", "gerente", "direcao", "direção", "administracao", "administração", "gestao", "gestão"]
+    id: "sala-107",
+    nome: "Sala da Costura / Sala 107",
+    categoria: "Laboratório de Moda e Costura",
+    andar: "Térreo",
+    direcionamento: "Siga pelo corredor principal até o corredor central, logo após a Sala 106.",
+    referencia: "Ao lado da Sala 106, no corredor central.",
+    palavrasChave: ["107", "costura", "moda"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga pelo corredor principal",
+        "Continue após a Sala 106",
+        "Chegada: Sala da Costura (107)"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga para o corredor central à direita",
+        "Chegada: Sala da Costura (107)"
+      ]
+    }
   },
   {
-    id: "sala-recepcao",
-    nome: "Recepção",
-    categoria: "Atendimento",
-    regiao: "Entrada — Bloco Administrativo",
-    dica: "Logo na entrada principal, abaixo da Secretaria e ao lado da Supervisão.",
-    palavrasChave: ["recepcao", "recepção", "entrada", "informacao", "informação", "informacoes", "informações", "portaria", "atendimento"]
+    id: "lab-113",
+    nome: "Escola Interativa / Lab 113",
+    categoria: "Laboratório Interativo",
+    andar: "Térreo",
+    direcionamento: "Entre no corredor à esquerda após a entrada, antes dos banheiros.",
+    referencia: "Corredor esquerdo, ao lado do Lab 114.",
+    palavrasChave: ["113", "escola interativa", "laboratorio"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Vire à esquerda no primeiro corredor",
+        "Passe pela Sala 115",
+        "Chegada: Escola Interativa / Lab 113"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga em direção à entrada passando pelos banheiros",
+        "Chegada: Escola Interativa / Lab 113"
+      ]
+    }
   },
   {
-    id: "sala-supervisao",
-    nome: "Supervisão",
-    categoria: "Pedagógico",
-    regiao: "Entrada — Bloco Administrativo",
-    dica: "Abaixo da Gerência e ao lado da Recepção.",
-    palavrasChave: ["supervisao", "supervisão", "supervisor", "supervisora", "coordenacao", "coordenação", "pedagogia", "pedagogico", "pedagógico"]
+    id: "lab-114",
+    nome: "Lab 114",
+    categoria: "Laboratório",
+    andar: "Térreo",
+    direcionamento: "Corredor à esquerda da entrada, ao lado do Lab 113.",
+    referencia: "Corredor esquerdo, próximo ao bebedouro.",
+    palavrasChave: ["114", "laboratorio"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga pelo corredor à esquerda",
+        "Passe pela Sala 115",
+        "Chegada: Lab 114"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga passando pelos banheiros",
+        "Chegada: Lab 114"
+      ]
+    }
   },
   {
-    id: "sala-biblioteca",
+    id: "sala-115",
+    nome: "Sala 115",
+    categoria: "Sala de Aula",
+    andar: "Térreo",
+    direcionamento: "Primeira sala no corredor à esquerda logo após a Entrada Principal.",
+    referencia: "Corredor esquerdo, próxima à entrada.",
+    palavrasChave: ["115", "sala de aula"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Vire à esquerda no corredor lateral",
+        "Chegada: Sala 115"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Siga até o início do corredor esquerdo",
+        "Chegada: Sala 115"
+      ]
+    }
+  },
+  {
+    id: "biblioteca",
     nome: "Biblioteca / Auditório",
-    categoria: "Estudo, Acervo e Eventos",
-    regiao: "Ala Direita",
-    dica: "Seguindo pelo corredor principal até a direita, no salão grande da Biblioteca e Auditório.",
-    palavrasChave: ["biblioteca", "auditorio", "auditório", "palestra", "evento", "livro", "livros", "leitura", "estudar", "estudo", "acervo", "pesquisa", "emprestimo", "empréstimo"]
+    categoria: "Espaço de Estudo e Eventos",
+    andar: "Térreo",
+    direcionamento: "Logo após a Entrada Principal, vire à direita.",
+    referencia: "Logo à direita após a Entrada Principal.",
+    palavrasChave: ["biblioteca", "auditorio", "livros", "estudo"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Vire imediatamente à direita",
+        "Chegada: Biblioteca / Auditório"
+      ],
+      cantina: [
+        "Início: Corredor da Cantina",
+        "Volte em direção à Entrada Principal",
+        "Chegada: Biblioteca / Auditório (à esquerda)"
+      ]
+    }
+  },
+  {
+    id: "cantina",
+    nome: "Cantina",
+    categoria: "Alimentação e Convivência",
+    andar: "Térreo",
+    direcionamento: "Siga pelo corredor à esquerda, passando pelos banheiros.",
+    referencia: "Corredor esquerdo, próximo aos banheiros.",
+    palavrasChave: ["cantina", "lanche", "comida", "cafe"],
+    rotas: {
+      entrada: [
+        "Início: Entrada Principal",
+        "Siga pelo corredor à esquerda",
+        "Passe pelos banheiros",
+        "Chegada: Cantina"
+      ],
+      cantina: [
+        "Você já está na área da Cantina!"
+      ]
+    }
   }
 ];
